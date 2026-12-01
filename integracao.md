@@ -55,13 +55,14 @@ Cada valor vai codificado como parâmetro de URL (`encodeURIComponent`, `URLSear
 | `x`, `y` | não | O canto inferior esquerdo do carimbo, em pontos do PDF (1/72 de polegada), a partir do canto inferior esquerdo da página. Vêm juntos. |
 | `largura`, `altura` | não | O tamanho do carimbo, em pontos. Só valem com `x` e `y`. Sem eles, o tamanho é o do estilo da pessoa. |
 | `visivel` | não | `nao` assina sem carimbo visível; `sim`, com. |
+| `modo` | não | `rapido` pede a janela pequena do app, só com a página do carimbo e o PIN, em vez da janela inteira. **Só vale para o site do SimpleSign** ([assinar-pelo-site.md](assinar-pelo-site.md)); num link de outro sistema o pedido abre na janela inteira, como sempre. |
 
 Regras:
 - `doc` e `enviar` precisam ser **https**. Só `http://localhost` e `http://127.0.0.1` valem, para testes.
 - Usuário e senha na URL não valem.
 - O link inteiro vai até 32 mil caracteres. Para muitos documentos, prefira URLs curtas.
-- Um parâmetro que o SimpleSign não conhece é ignorado. Um valor que ele conhece e não entende (um `perfil` que não
-  existe, um `assinante` que não é CPF nem CNPJ) recusa o link, com o motivo.
+- Um parâmetro que o SimpleSign não conhece é ignorado. Um valor que ele conhece e não entende (um `perfil` ou um
+  `modo` que não existe, um `assinante` que não é CPF nem CNPJ) recusa o link, com o motivo.
 
 ### Quem assina e onde fica o carimbo
 
